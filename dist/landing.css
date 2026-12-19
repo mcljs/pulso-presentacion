@@ -464,7 +464,7 @@ h2 {
   text-wrap: balance;
 }
 .steps,
-.pilot,
+.channels,
 .faq {
   display: grid;
   gap: 5%;
@@ -494,22 +494,22 @@ h3 {
 .faq p {
   font-size: 1.06rem;
 }
-#piloto {
+#sonido {
   background: var(--dark);
   color: white;
 }
-.pilot,
+.channels,
 .faq {
   grid-template-columns: 45% 48%;
   gap: 7%;
 }
-.pilot .kicker {
+.channels .kicker {
   color: var(--accent);
 }
-.pilot p {
+.channels p {
   color: #c4d9d0;
 }
-.pilot > div > p {
+.channels > div > p {
   margin: 24px 0 35px;
   max-width: 440px;
 }
@@ -747,7 +747,7 @@ video {
     font-size: 12px;
   }
   .steps,
-  .pilot,
+  .channels,
   .faq {
     grid-template-columns: 1fr;
     gap: 36px;
@@ -764,7 +764,7 @@ video {
   header {
     height: 78px;
   }
-  .pilot > div > p {
+  .channels > div > p {
     max-width: none;
   }
   .wordmark {
@@ -846,5 +846,51 @@ video {
 @media (prefers-reduced-motion: reduce) {
   :root {
     scroll-behavior: auto;
+  }
+}
+
+.listen,
+.sampleWave {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.listen .mainBtn {
+  gap: 10px;
+}
+.sampleWave {
+  height: 43px;
+  gap: 3px;
+  color: var(--accent);
+}
+.sampleWave i {
+  width: 2px;
+  border-radius: 9px;
+  background: currentColor;
+}
+#sampleNote {
+  display: block;
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: #c4d9d0;
+}
+@media (max-width: 1120px) {
+  .sampleWave i:nth-child(2n) {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  .sampleWave {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .playing .sampleWave i {
+    animation: beat 0.5s alternate infinite ease-in-out;
+  }
+}
+@keyframes beat {
+  to {
+    transform: scaleY(0.18);
   }
 }
